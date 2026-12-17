@@ -1,0 +1,16 @@
+.git
+.claude
+**/node_modules
+backend/vendor
+backend/.env
+backend/.env.backup
+backend/public/app
+backend/public/hot
+backend/storage/logs/*
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/bootstrap/cache/*.php
+backend/database/*.sqlite
+frontend/dist
+**/*.log

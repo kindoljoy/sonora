@@ -1,0 +1,5 @@
+# Local tooling
+.claude/settings.local.json
+*.log
+.DS_Store
+Thumbs.db

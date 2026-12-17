@@ -1,0 +1,39 @@
+# SONORA — Your Personal Music Space
+
+Pemutar musik web berbasis YouTube Data API v3 dan YouTube IFrame Player API (lihat `SONORA_PRD_v1.1.md`).
+
+| Folder | Isi |
+|---|---|
+| `frontend/` | React 19 + Vite + Tailwind v4 (SPA) |
+| `backend/` | Laravel 13 REST API + Sanctum (cookie SPA) + MySQL/MariaDB — lihat [backend/README.md](backend/README.md) |
+| `deploy/` | Konfigurasi Nginx dan script deploy untuk server |
+
+## Development
+
+```powershell
+# Terminal 1 — API (butuh MySQL/MariaDB menyala)
+cd backend; php artisan serve --port=8000
+# Terminal 2 — SPA dengan hot reload (proxy /api dan /sanctum ke port 8000)
+cd frontend; npm run dev
+```
+
+Buka http://localhost:5173.
+
+## Production (gratis): Render + TiDB Cloud
+
+Satu image Docker (`Dockerfile`) berisi Laravel **dan** hasil build React, jadi API dan SPA satu domain (cookie sesi Sanctum tanpa CORS). Layanan gratis Render tidur setelah 15 menit sepi; kunjungan berikutnya butuh ±1 menit untuk bangun.
+
+1. **TiDB Cloud** (tidbcloud.com) → buat cluster *Starter* (gratis) → buat database `sonora` → catat host, user, password (port 4000).
+2. **GitHub** → push repo ini.
+3. **Render** (render.com, login dengan GitHub) → *New → Blueprint* → pilih repo → `render.yaml` terbaca otomatis → isi nilai rahasia:
+   - `APP_KEY` — hasil `php artisan key:generate --show` (di komputermu)
+   - `DB_HOST`, `DB_USERNAME`, `DB_PASSWORD` — dari TiDB
+   - `YOUTUBE_API_KEY`
+   - `SONORA_ADMIN_EMAIL` — email yang akan kamu daftarkan sebagai admin
+4. Setelah deploy, buka URL `*.onrender.com`, **daftar** dengan email di atas, lalu *Manual Deploy → Restart* di Render: akun itu otomatis jadi admin.
+
+Migrasi berjalan otomatis setiap container start (`docker/entrypoint.sh`). Seeder demo tidak pernah dijalankan di production.
+
+## Production (VPS)
+
+Untuk server sendiri (Nginx + PHP 8.4-FPM + MySQL): lihat `deploy/nginx.conf`, `deploy/deploy.sh`, dan `backend/.env.production.example`. Buat admin dengan `php artisan sonora:create-admin`.
