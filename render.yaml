@@ -12,6 +12,8 @@ services:
     healthCheckPath: /up
     autoDeploy: true
     envVars:
+      - key: PORT
+        value: "10000"
       - key: APP_NAME
         value: SONORA
       - key: APP_ENV
