@@ -41,7 +41,6 @@ esac
 php artisan package:discover --ansi
 php artisan config:cache
 php artisan route:cache
-php artisan view:cache
 php artisan migrate --force
 
 # Promote the owner's account (registered normally on the site) to admin.
