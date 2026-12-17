@@ -26,8 +26,7 @@ Satu image Docker (`Dockerfile`) berisi Laravel **dan** hasil build React, jadi 
 1. **TiDB Cloud** (tidbcloud.com) → buat cluster *Starter* (gratis) → buat database `sonora` → catat host, user, password (port 4000).
 2. **GitHub** → push repo ini.
 3. **Render** (render.com, login dengan GitHub) → *New → Blueprint* → pilih repo → `render.yaml` terbaca otomatis → isi nilai rahasia:
-   - `APP_KEY` — hasil `php artisan key:generate --show` (di komputermu)
-   - `DB_HOST`, `DB_USERNAME`, `DB_PASSWORD` — dari TiDB
+   - `DB_USERNAME`, `DB_PASSWORD` — dari TiDB (`DB_HOST` sudah ada di render.yaml; `APP_KEY` dibuat otomatis)
    - `YOUTUBE_API_KEY`
    - `SONORA_ADMIN_EMAIL` — email yang akan kamu daftarkan sebagai admin
 4. Setelah deploy, buka URL `*.onrender.com`, **daftar** dengan email di atas, lalu *Manual Deploy → Restart* di Render: akun itu otomatis jadi admin.

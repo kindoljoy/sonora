@@ -15,6 +15,13 @@ if [ -z "${APP_KEY:-}" ]; then
   echo "APP_KEY belum diisi. Buat dengan: php artisan key:generate --show" >&2
   exit 1
 fi
+# Render's generateValue is a random string, not Laravel's "base64:<32 bytes>"
+# format: derive a stable 32-byte key from it.
+case "$APP_KEY" in
+  base64:*) ;;
+  *) APP_KEY=$(php -r 'echo "base64:".base64_encode(hash("sha256", getenv("APP_KEY"), true));')
+     export APP_KEY ;;
+esac
 
 php artisan package:discover --ansi
 php artisan config:cache

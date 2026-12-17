@@ -19,7 +19,7 @@ services:
       - key: APP_DEBUG
         value: "false"
       - key: APP_KEY
-        sync: false
+        generateValue: true   # random; entrypoint derives a Laravel key from it
       - key: APP_LOCALE
         value: id
       - key: LOG_CHANNEL
@@ -29,7 +29,7 @@ services:
       - key: DB_CONNECTION
         value: mysql
       - key: DB_HOST
-        sync: false
+        value: gateway01.ap-southeast-1.prod.aws.tidbcloud.com
       - key: DB_PORT
         value: "4000"
       - key: DB_DATABASE
