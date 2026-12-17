@@ -14,6 +14,10 @@ set_port "s/<VirtualHost \*:[0-9]*>/<VirtualHost *:${PORT}>/" /etc/apache2/sites
 if [ -z "${APP_URL:-}" ] && [ -n "${RENDER_EXTERNAL_URL:-}" ]; then
   export APP_URL="$RENDER_EXTERNAL_URL"
 fi
+# Vercel provides the production domain (e.g. sonora.vercel.app)
+if [ -n "${VERCEL_PROJECT_PRODUCTION_URL:-}" ] && [ "${VERCEL_ENV:-}" = production ]; then
+  export APP_URL="https://${VERCEL_PROJECT_PRODUCTION_URL}"
+fi
 # Hugging Face Spaces provides SPACE_HOST (e.g. user-space.hf.space)
 if [ -z "${APP_URL:-}" ] && [ -n "${SPACE_HOST:-}" ]; then
   export APP_URL="https://${SPACE_HOST}"
