@@ -1,14 +1,3 @@
----
-title: SONORA
-emoji: 🎵
-colorFrom: yellow
-colorTo: gray
-sdk: docker
-app_port: 7860
-pinned: false
-short_description: Your Personal Music Space
----
-
 # SONORA — Your Personal Music Space
 
 Pemutar musik web berbasis YouTube Data API v3 dan YouTube IFrame Player API (lihat `SONORA_PRD_v1.1.md`).
@@ -30,19 +19,18 @@ cd frontend; npm run dev
 
 Buka http://localhost:5173.
 
-## Production (gratis, tanpa kartu): Hugging Face Spaces + TiDB Cloud
+## Production (gratis, tanpa kartu): Vercel + TiDB Cloud
 
-Satu image Docker (`Dockerfile`) berisi Laravel **dan** hasil build React, jadi API dan SPA satu domain (cookie sesi Sanctum tanpa CORS). Header YAML di atas README ini adalah konfigurasi Space (`sdk: docker`, port 7860).
+Vercel menjalankan `Dockerfile` di root lewat *Container Runtime* (paket Hobby). Satu image berisi Laravel **dan** hasil build React, jadi API dan SPA satu domain (cookie sesi Sanctum tanpa CORS). Migrasi berjalan otomatis saat container start.
 
-1. **TiDB Cloud** → cluster *Starter* (batas pengeluaran $0) → database `sonora`.
-2. **Hugging Face** → *New Space* → SDK **Docker** (Blank), hardware *CPU basic* (gratis), **Public**.
-3. *Settings → Variables and secrets* pada Space:
-   - Variables: `DB_HOST`, `DB_USERNAME`, `SONORA_ADMIN_EMAIL`
-   - Secrets: `DB_PASSWORD`, `YOUTUBE_API_KEY` (opsional `APP_KEY`; tanpa itu kunci diturunkan dari `DB_PASSWORD`)
-4. Push repo ini ke Space: `git push space main` (password = access token HF dengan izin *write*).
-5. Buka `https://<user>-<space>.hf.space` langsung (bukan lewat halaman huggingface.co), **daftar** dengan email `SONORA_ADMIN_EMAIL`, lalu *Restart Space*: akun itu jadi admin.
-
-Space gratis tidur setelah ±48 jam tanpa pengunjung dan bangun lagi saat dibuka.
+1. **TiDB Cloud** → cluster *Starter* (batas pengeluaran $0, region Singapore) → database `sonora`.
+2. **Vercel** → *Add New → Project* → impor repo ini. Framework: **Container** (terdeteksi otomatis dari `Dockerfile`).
+3. *Settings → Functions → Region*: **Singapore (sin1)**, dekat dengan TiDB.
+4. *Settings → Environment Variables* (Production):
+   - biasa: `PORT=7860`, `DB_HOST`, `DB_USERNAME`, `SONORA_ADMIN_EMAIL`
+   - *Sensitive*: `DB_PASSWORD`, `YOUTUBE_API_KEY` (opsional `APP_KEY`; tanpa itu kunci diturunkan dari `DB_PASSWORD`)
+   - `APP_URL=https://<project>.vercel.app`
+5. Redeploy, buka URL-nya, **daftar** dengan email `SONORA_ADMIN_EMAIL`, lalu redeploy sekali lagi: akun itu jadi admin.
 
 ## Production (gratis): Render + TiDB Cloud
 
